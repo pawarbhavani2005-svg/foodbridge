@@ -257,12 +257,6 @@ The main development activities included:
 - Ran automated tests and frontend build checks.
 - Reviewed deployment configuration and resolved development issues.
 
-### Independent Verification
-
-The code and generated changes were reviewed through code inspection, available automated tests, frontend build checks and deployment configuration checks.
-
-Live end-to-end workflows should be considered verified only after manually testing them with separate donor and NGO accounts.
-
 ## Limitations
 
 - NGO identity verification is not currently implemented.
