@@ -275,6 +275,14 @@ The main development activities included:
 - Used Code0 to review errors and troubleshoot implementation issues.
 - Ran automated tests and frontend build checks.
 - Reviewed deployment configuration and resolved development issues.
+  
+### 6. Deployment and Frontend-Backend Connectivity
+- Used Code0 assistance to configure frontend deployment on Vercel and backend deployment on Render.
+- Worked on connecting the React frontend with the Express backend using the `VITE_API_URL` environment variable.
+- Configured deployment environment variables, including `CLIENT_URL`, for frontend-backend communication.
+- Troubleshot deployment and API connectivity issues to make the application accessible through the hosted frontend.
+  
+The development assistance helped speed up implementation, debugging and deployment preparation. The final code and functionality were reviewed to understand the implementation rather than relying only on generated output.
 
 ## Limitations
 
