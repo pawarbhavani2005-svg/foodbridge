@@ -38,6 +38,25 @@ The platform provides a simple way for donors to share surplus food and allows N
   - Expired
 - Validate donation expiry times.
 - Prevent multiple NGOs from claiming the same donation through an atomic database update.
+## Application Screenshots
+
+<img width="1885" height="862" alt="image" src="https://github.com/user-attachments/assets/6b34e17c-8fe7-4c75-a3c3-543b43359e3c" />
+
+### Login and Registration
+<img width="655" height="886" alt="image" src="https://github.com/user-attachments/assets/6893a878-d552-4054-ab19-f461e73d0e72" />
+
+### Donor Dashboard
+<img width="948" height="435" alt="image" src="https://github.com/user-attachments/assets/8f7cd81b-3216-4038-aa1b-18a5ac96211c" />
+<img width="407" height="312" alt="image" src="https://github.com/user-attachments/assets/e750b091-048d-41b5-9429-bebc3028ced7" />
+<img width="410" height="302" alt="image" src="https://github.com/user-attachments/assets/9345db9b-37ce-4985-9ae0-f3d2bc748ce3" />
+
+### NGO Dashboard
+<img width="959" height="429" alt="image" src="https://github.com/user-attachments/assets/0680eb38-0ed0-4670-9a6e-db92ddee097b" />
+<img width="728" height="230" alt="image" src="https://github.com/user-attachments/assets/098bd21a-9e4a-4715-ac15-b1df744ecaf5" />
+<img width="714" height="195" alt="image" src="https://github.com/user-attachments/assets/6affe1b0-b04b-4ed6-a0fd-2dda9ce75a96" />
+
+
+
 
 ## Technology Stack
 
