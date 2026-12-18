@@ -1,54 +1,285 @@
-# FoodBridge
+# FoodBridge – Local Food Waste Redistribution Platform
 
-FoodBridge connects food donors with local NGOs to redistribute surplus food. The project includes a React dashboard and a Node.js/Express API backed by MongoDB and Mongoose.
+FoodBridge is a MERN stack web application designed to reduce food wastage by connecting food donors, such as restaurants and event organizers, with NGOs that can collect and distribute surplus food to people in need.
 
-## Technology
+The platform provides a simple way for donors to share surplus food and allows NGOs to discover and claim available donations before they expire.
 
-- Frontend: React and Vite (`client/`)
-- Backend: Node.js and Express
-- Database: MongoDB with Mongoose
-- JWT bearer-token authentication
-- bcrypt password hashing
+## Live Demo
 
-## Setup
+- **Frontend:** https://foodbridge-two-mocha.vercel.app/
+- **Backend:** https://foodbridge-api-xfa1.onrender.com
+- **GitHub Repository:** https://github.com/pawarbhavani2005-svg/foodbridge
 
-1. Install Node.js 20 or newer and start MongoDB locally, or create a MongoDB connection string.
-2. Copy `.env.example` to `.env`.
-3. Set `MONGODB_URI` and replace `JWT_SECRET` with a long random secret.
-4. From the repository root, run `npm install`.
-5. Start the API with `npm run dev`.
-6. In a second terminal, start the frontend with `npm run dev:client` and open `http://localhost:5173`.
+## Features
 
-The API listens on port 5000 by default. The Vite development server proxies `/api` requests to it. `GET /api/health` checks API availability. Never commit `.env` files.
+### 1. User Authentication
+- User registration and login.
+- Separate roles for Donors and NGOs.
+- Secure password hashing using bcrypt.
+- JWT-based authentication.
 
-For deployments where the frontend and API are hosted separately, set the frontend build variable `VITE_API_URL` to the backend's base URL (for example, `https://foodbridge-api.example.com`). Leave it unset for local development. Do not put `MONGODB_URI` or `JWT_SECRET` in frontend environment variables; those belong only in the backend environment.
+### 2. Donor Features
+- Create food donation posts.
+- Enter food name, description, quantity, city and expiry time.
+- View posted donations.
+- Track donation status.
 
-## API
+### 3. NGO Features
+- Browse available food donations.
+- Search for donations by city.
+- Claim available food donations.
+- Update claimed donations as collected.
 
-All authenticated endpoints use `Authorization: Bearer <token>`.
+### 4. Donation Management
+- Track donation status:
+  - Available
+  - Claimed
+  - Collected
+  - Expired
+- Validate donation expiry times.
+- Prevent multiple NGOs from claiming the same donation through an atomic database update.
 
-| Method | Route | Access | Purpose |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | Public | Create a Donor or NGO account |
-| `POST` | `/api/auth/login` | Public | Sign in and receive a token |
-| `GET` | `/api/auth/me` | Signed in | Get the current account |
-| `POST` | `/api/donations` | Donor | Post surplus food |
-| `GET` | `/api/donations?city=...` | Signed in | Find available, unexpired food in a city |
-| `GET` | `/api/donations/mine` | Signed in | View posted (Donor) or claimed (NGO) donations |
-| `POST` | `/api/donations/:id/claim` | NGO | Claim an available donation |
-| `PATCH` | `/api/donations/:id/status` | Donor or NGO | Cancel own available post or complete own claim |
-| `GET` | `/api/health` | Public | Check API availability |
+## Technology Stack
 
-Claims are conditional MongoDB updates, so only one NGO can claim a donation. Expiry is enforced by the API when searching and claiming; a browser countdown, when added later, should remain informational.
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, React Router, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Testing | Node.js Test Runner, Supertest |
+| Deployment | Vercel, Render |
+| Development Assistance | Code0 |
 
-## Tests
+## Project Structure
 
-Run the API and frontend tests and build the frontend with:
+```text
+foodbridge/
+│
+├── client/                  # React frontend
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
+│   └── package.json
+│
+├── src/                     # Express backend
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── ...
+│
+├── test/                    # Backend tests
+│
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
 
-```sh
+## Installation and Setup
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- npm
+- MongoDB Atlas account or local MongoDB
+- Git
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/pawarbhavani2005-svg/foodbridge.git
+cd foodbridge
+```
+
+### Step 2: Install Backend Dependencies
+
+Run this command in the project root directory:
+
+```bash
+npm install
+```
+
+### Step 3: Configure Environment Variables
+
+Create a `.env` file in the root directory.
+
+Add the following configuration:
+
+```env
+PORT=5000
+MONGODB_URI=mongodb_connection_string
+JWT_SECRET=secret_key
+CLIENT_URL=http://localhost:5173
+```
+
+### Step 4: Start the Backend
+
+```bash
+npm start
+```
+
+### Step 5: Start the Frontend
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login user |
+| GET | `/api/auth/me` | Get logged-in user details |
+| POST | `/api/donations` | Create a food donation |
+| GET | `/api/donations` | Get available donations |
+| GET | `/api/donations/mine` | Get user's donations |
+| POST | `/api/donations/:id/claim` | Claim a donation |
+| PATCH | `/api/donations/:id/status` | Update donation status |
+| GET | `/api/health` | Check backend health |
+
+## How FoodBridge Works
+
+1. A donor registers or logs into the application.
+2. The donor creates a food donation post by entering food details, quantity, city and expiry time.
+3. An NGO registers or logs into the application.
+4. The NGO browses available donations and searches by city.
+5. The NGO selects and claims a suitable donation.
+6. The donation status changes from Available to Claimed.
+7. After collecting the food, the donation status can be updated to Collected.
+8. Expired donations are no longer eligible for claiming.
+
+## Important Implementation Detail
+
+FoodBridge uses an atomic database update when an NGO claims a donation.
+
+The application checks whether the donation is still available and whether its expiry time is in the future before changing its status to Claimed.
+
+This prevents multiple NGOs from successfully claiming the same donation at the same time.
+
+## Testing
+
+Run the backend tests from the project root:
+
+```bash
 npm test
+```
+
+Run the frontend tests:
+
+```bash
 npm run test --workspace client
+```
+
+Build the frontend:
+
+```bash
 npm run build --prefix client
 ```
 
-The API tests cover health, validation, authentication, and model constraints. Client tests cover API requests, credentials, and error handling. End-to-end dashboard use requires a running/configured MongoDB instance.
+These commands are based on the project's configured npm scripts.
+
+## Deployment
+
+FoodBridge uses Vercel for frontend hosting and Render for backend hosting.
+
+### Frontend Deployment – Vercel
+
+The React frontend is deployed using Vercel.
+
+Environment variable:
+
+```env
+VITE_API_URL=https://foodbridge-api-xfa1.onrender.com
+```
+
+Set this variable to the actual deployed Render backend URL, using the URL format expected by the frontend API configuration.
+
+### Backend Deployment – Render
+
+The Express backend is deployed using Render.
+
+Configure the following environment variables in the Render dashboard:
+
+```env
+MONGODB_URI
+JWT_SECRET
+CLIENT_URL
+```
+
+Use your actual deployed frontend origin for `CLIENT_URL`.
+
+## Code0 Development Experience
+
+Code0 was used as a development assistant throughout the development of FoodBridge.
+
+The main development activities included:
+
+### 1. Project Planning and Architecture
+- Used Code0 to review the project requirements.
+- Planned the MERN stack architecture and folder structure.
+- Identified the main workflows for donors and NGOs.
+
+### 2. Backend Development
+- Used Code0 assistance to develop Express APIs.
+- Worked on MongoDB models and donation management.
+- Implemented authentication and role-based access.
+
+### 3. Frontend Development
+- Used Code0 assistance to develop React pages and components.
+- Connected frontend pages with backend APIs.
+- Worked on donor and NGO dashboard functionality.
+
+### 4. Database and Deployment Configuration
+- Used Code0 assistance to configure MongoDB connectivity.
+- Worked on environment variables and deployment settings.
+- Configured frontend and backend deployment requirements.
+
+### 5. Testing and Debugging
+- Used Code0 to review errors and troubleshoot implementation issues.
+- Ran automated tests and frontend build checks.
+- Reviewed deployment configuration and resolved development issues.
+
+### Independent Verification
+
+The code and generated changes were reviewed through code inspection, available automated tests, frontend build checks and deployment configuration checks.
+
+Live end-to-end workflows should be considered verified only after manually testing them with separate donor and NGO accounts.
+
+## Limitations
+
+- NGO identity verification is not currently implemented.
+- Food quality and safety checks require manual verification.
+- Real-time notifications are not included.
+- Map-based location tracking and route optimization are not included.
+
+## Future Enhancements
+
+- NGO account verification.
+- Food quality and safety verification.
+- Real-time notifications for donation updates.
+- Location-based donation discovery.
+- Improved reporting and analytics.
+
+## Project Objective
+
+FoodBridge aims to reduce food wastage by creating a connection between food donors and NGOs.
+
+By making surplus food easier to discover and claim, the platform encourages responsible food redistribution and helps make food available to people who need it.
